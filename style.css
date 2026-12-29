@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:#10162f;color:#fff;font-size:20px;line-height:1.5}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px 16px;background:#000}
+h1{font-size:1.6rem;margin:0}
+h2{font-size:1.25rem;margin:0 0 8px}
+button{font:inherit;font-weight:700;min-height:52px;padding:6px 18px;border:3px solid #fff;border-radius:12px;background:#243a8a;color:#fff;cursor:pointer;touch-action:manipulation}
+button:hover{background:#3550b8}
+button[aria-pressed="true"].mode{background:#fff;color:#000}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+button.small{min-height:44px;font-size:.85rem;background:#333}
+:focus-visible{outline:4px solid #ffeb3b;outline-offset:3px}
+#help{margin:10px 16px;padding:12px 18px;background:#fff;color:#000;border-radius:12px}
+#help[hidden],[hidden]{display:none!important}
+main{padding:10px 16px;display:grid;gap:12px;max-width:1200px;margin:0 auto}
+.panel{background:#1a2250;border:2px solid #7f8fe0;border-radius:14px;padding:12px}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+#space{max-height:52vh;margin:0 auto;border-radius:10px}
+.legend{margin:6px 0 0;font-size:1rem}
+.sw{display:inline-block;width:20px;height:20px;border:2px solid #fff;border-radius:50%;vertical-align:middle}
+.sw.lit{background:#fff3b0}.sw.dark{background:#3a4466}
+.lower{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:18px;align-items:start}
+.view{margin:0;text-align:center}
+.view svg{border-radius:10px}
+figcaption{font-size:1.2rem;font-weight:700;margin-top:4px}
+.big{font-size:2.2rem;font-weight:800}
+.name{color:#ffeb3b}
+.desc{font-size:1.1rem;min-height:1.6em}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.lbl{display:block;font-weight:700;margin-top:8px}
+input[type=range]{width:100%;height:44px;accent-color:#ffeb3b}
+.quizcard{display:flex;align-items:center;gap:14px;margin:10px 0}
+.quizcard svg{width:120px;height:120px;border-radius:8px}
+.feedback{font-size:1.4rem;font-weight:800;min-height:2em}
+.score{font-size:1rem;margin-bottom:6px}
+footer{text-align:center;padding:12px;font-size:.9rem}
+#moonG:focus-visible #moonRing{stroke:#ffeb3b;stroke-width:6}
+@media (max-width:700px){
+  body{font-size:18px}
+  .lower{grid-template-columns:1fr}
+  .view{max-width:260px;margin:0 auto}
+  .big{font-size:1.8rem}
+}

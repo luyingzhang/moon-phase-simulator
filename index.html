@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月相變化模擬器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🌙 月相變化模擬器</h1>
+  <div class="modes" role="group" aria-label="模式選擇">
+    <button id="modeExplore" class="mode" aria-pressed="true">自由探索</button>
+    <button id="modeQuiz" class="mode" aria-pressed="false">小測驗</button>
+    <button id="helpBtn" class="mode" aria-expanded="false" aria-controls="help">使用說明</button>
+  </div>
+</header>
+
+<section id="help" hidden aria-label="使用說明">
+  <h2>怎麼玩？</h2>
+  <ol>
+    <li>上面的圖是「從北極往下看」。太陽光從<strong>左邊</strong>照過來，月球繞著地球走。</li>
+    <li>用手指或滑鼠<strong>拖曳灰色的月球</strong>。也可以按鍵盤的 ← → 鍵，或拉下面的滑桿。</li>
+    <li>月球永遠有<strong>一半</strong>被太陽照亮。從地球看過去，看到幾分亮的部分，就是月相。</li>
+    <li>先按「隱藏答案」讓同學猜，再按「顯示答案」揭曉。</li>
+    <li>「小測驗」會出一個月亮的樣子，請把月球拖到對的位置，再按「檢查答案」。</li>
+  </ol>
+  <p>本工具不會蒐集任何資料。小測驗成績只存在這台裝置，可按「清除成績」刪除。</p>
+</section>
+
+<main>
+  <section class="panel" aria-label="從北極俯視的示意圖">
+    <h2>① 從北極往下看（拖曳月球 ☾）</h2>
+    <svg id="space" viewBox="0 0 640 400" role="img" aria-label="太陽在左邊，地球在中央，月球在軌道上">
+      <rect width="640" height="400" fill="#0b1026"/>
+      <!-- sun -->
+      <circle cx="20" cy="200" r="70" fill="#ffb300" stroke="#fff" stroke-width="3"/>
+      <text x="14" y="206" font-size="26" font-weight="700" fill="#000">太陽</text>
+      <g stroke="#ffe27a" stroke-width="4" fill="#ffe27a">
+        <path d="M100 90 H190 M100 150 H190 M100 250 H190 M100 310 H190"/>
+        <path d="M200 90 l-14 -8 v16z M200 150 l-14 -8 v16z M200 250 l-14 -8 v16z M200 310 l-14 -8 v16z" stroke="none"/>
+      </g>
+      <text x="100" y="70" font-size="20" fill="#ffe27a">太陽光 →</text>
+      <!-- orbit -->
+      <circle cx="360" cy="200" r="135" fill="none" stroke="#9fb3ff" stroke-width="2.5" stroke-dasharray="8 8"/>
+      <!-- earth -->
+      <circle cx="360" cy="200" r="28" fill="#1f3f8f" stroke="#fff" stroke-width="3"/>
+      <path d="M360 172 A28 28 0 0 0 360 228 Z" fill="#5fa8ff"/>
+      <text x="360" y="244" font-size="20" text-anchor="middle" fill="#fff" stroke="#0b1026" stroke-width="4" paint-order="stroke">地球</text>
+      <text x="360" y="166" font-size="14" text-anchor="middle" fill="#fff">北極★</text>
+      <text x="360" y="22" font-size="17" text-anchor="middle" fill="#cfd8ff">月球逆時針繞地球（箭頭方向）</text>
+      <path d="M300 33 L360 33" stroke="none"/>
+      <!-- answer ghost -->
+      <circle id="ghost" r="26" fill="none" stroke="#7CFC00" stroke-width="4" stroke-dasharray="5 4" visibility="hidden"/>
+      <!-- moon -->
+      <g id="moonG" tabindex="0" role="slider" aria-label="月球位置（第幾天）" aria-valuemin="0" aria-valuemax="29.5" aria-valuenow="0" style="cursor:grab">
+        <circle id="hit" r="42" fill="transparent"/>
+        <circle id="moonDark" r="20" fill="#3a4466" stroke="#fff" stroke-width="3"/>
+        <path id="moonLit" fill="#fff3b0"/>
+        <circle id="moonRing" r="20" fill="none" stroke="#fff" stroke-width="3"/>
+        <text id="moonLbl" y="40" font-size="18" text-anchor="middle" fill="#fff" stroke="#0b1026" stroke-width="4" paint-order="stroke">月球</text>
+      </g>
+    </svg>
+    <p class="legend"><span class="sw lit"></span>亮的一面（向著太陽）　<span class="sw dark"></span>暗的一面</p>
+  </section>
+
+  <section class="panel" aria-label="從地球看到的月亮">
+    <h2>② 從地球看到的月亮</h2>
+    <div class="lower">
+      <figure class="view">
+        <svg id="view" viewBox="-115 -115 230 230" role="img" aria-label="從地球看到的月亮形狀">
+          <rect x="-115" y="-115" width="230" height="230" fill="#05070f"/>
+          <circle cx="-85" cy="-80" r="1.8" fill="#fff"/><circle cx="80" cy="-90" r="1.8" fill="#fff"/>
+          <circle cx="90" cy="70" r="1.8" fill="#fff"/><circle cx="-95" cy="60" r="1.8" fill="#fff"/>
+          <circle r="100" fill="#2b3550" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>
+          <path id="viewLit" fill="#fff3b0"/>
+        </svg>
+        <figcaption id="litPct">亮的部分：0%</figcaption>
+      </figure>
+
+      <div class="info">
+        <div class="readout" aria-live="polite">
+          <div id="dayTxt" class="big">第 0 天</div>
+          <div id="nameTxt" class="big name">新月</div>
+          <div id="descTxt" class="desc"></div>
+        </div>
+        <div class="row">
+          <button id="ansBtn" aria-pressed="false">🙈 隱藏答案</button>
+        </div>
+        <label for="daySlider" class="lbl">月球位置（第 0～29.5 天）</label>
+        <input id="daySlider" type="range" min="0" max="29.5" step="0.1" value="0">
+
+        <div id="playBox">
+          <div class="row">
+            <button id="playBtn">▶ 自動播放</button>
+          </div>
+          <label for="speed" class="lbl">速度：<span id="speedTxt"></span></label>
+          <input id="speed" type="range" min="1" max="5" step="1" value="2">
+        </div>
+
+        <div id="quizBox" hidden>
+          <div class="quizcard">
+            <div>請把月球拖到這個月相：</div>
+            <svg id="target" viewBox="-60 -60 120 120" role="img" aria-label="題目月相" width="120" height="120">
+              <rect x="-60" y="-60" width="120" height="120" fill="#05070f"/>
+              <circle r="50" fill="#2b3550" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>
+              <path id="targetLit" fill="#fff3b0"/>
+            </svg>
+          </div>
+          <div class="row">
+            <button id="checkBtn">✔ 檢查答案</button>
+            <button id="nextBtn">➜ 下一題</button>
+          </div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+          <div id="score" class="score"></div>
+          <button id="clearBtn" class="small">清除成績</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>不需登入、不蒐集任何資料。 MIT License</footer>
+<script src="app.js"></script>
+</body>
+</html>
